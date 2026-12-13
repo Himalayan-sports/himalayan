@@ -1,0 +1,14 @@
+{
+  "name": "club-platform-database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schema, migrations and seed data for the Club Platform SQLite database",
+  "scripts": {
+    "migrate": "node migrate.js",
+    "seed": "node seed.js",
+    "reset": "npm run migrate && npm run seed"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
