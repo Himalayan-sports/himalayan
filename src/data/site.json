@@ -1,0 +1,9 @@
+{
+  "clubName": "",
+  "logo": "",
+  "theme": { "primary": "", "secondary": "", "accent": "", "background": "", "text": "" },
+  "hero": { "showHero": null, "showGalleryPreview": null },
+  "footer": { "text": "", "links": [], "social": [] },
+  "membership": { "enabled": null, "fee": null, "currency": "" },
+  "appsScriptUrl": ""
+}

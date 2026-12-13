@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSports } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return getSports().map((sport) => ({ params: { slug: sport.slug }, props: { sport } }));
+}
+const { sport } = Astro.props;
+---
+<BaseLayout title="Sport">
+  <h1>Sport</h1>
+</BaseLayout>

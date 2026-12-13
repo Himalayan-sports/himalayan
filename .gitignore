@@ -1,7 +1,5 @@
 node_modules/
-.next/
-.env
-.env.local
-database/data/*.sqlite
-database/data/*.sqlite-journal
-*.log
+dist/
+.astro/
+.env*
+.DS_Store
