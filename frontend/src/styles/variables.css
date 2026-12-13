@@ -1,0 +1,9 @@
+/* CSS custom properties mirroring src/config/clubTheme.js and
+   tailwind.config.js, for the rare spot that needs a raw CSS value
+   (e.g. dangerouslySetInnerHTML footer content) instead of a className. */
+:root {
+  --club-color-primary: #dc2626;
+  --club-color-secondary: #2563eb;
+  --club-color-accent: #f59e0b;
+  --club-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "club-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Club Platform — frontend (Next.js), backend (Express) and database (SQLite) as independent workspaces",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "database"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run db:reset",
+    "db:migrate": "npm run migrate --workspace=database",
+    "db:seed": "npm run seed --workspace=database",
+    "db:reset": "npm run reset --workspace=database",
+    "dev": "concurrently -k -n BACKEND,FRONTEND -c blue,green \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "start": "concurrently -k -n BACKEND,FRONTEND -c blue,green \"npm start --workspace=backend\" \"npm start --workspace=frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
