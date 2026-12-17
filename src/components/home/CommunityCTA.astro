@@ -1,19 +1,17 @@
 ---
-// Call to action inviting adults to send a join request. Junior football is by contact only.
+// Call to action inviting people to send a join request.
 import Button from '../ui/Button.astro';
-import { getSite, getSports, isJunior } from '../../lib/data.js';
-import { url } from '../../lib/url.js';
+import { getSite } from '../../lib/data.js';
 
 const { joinRequest } = getSite();
-const junior = getSports().find(isJunior);
 ---
 {joinRequest.enabled && (
   <section class="section" aria-labelledby="cta-title" data-reveal>
     <div class="container container--narrow cta">
+      <p class="cta__eyebrow">Looking for a fun club?</p>
       <h2 id="cta-title">{joinRequest.label}</h2>
-      <p>Send a join request. A coach will review it and get in touch by email. The form is for players aged {joinRequest.minAge} and over.</p>
+      <p>Send a join request. A club official will get in touch.</p>
       <Button href="/join">{joinRequest.label}</Button>
-      {junior && <p class="meta">Looking for junior football? <a href={url(`/sports/${junior.slug}`)}>See {junior.name}</a>.</p>}
     </div>
   </section>
 )}
