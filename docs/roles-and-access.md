@@ -28,9 +28,14 @@ Every action is checked **on the server** (Apps Script) against the caller's rol
 
 ## Authentication
 - Google sign-in (Google Identity Services). **No passwords are stored.**
-- The site sends Google's ID token to Apps Script. Apps Script verifies it and checks the email in the Users sheet.
+- The site sends Google's ID token to Apps Script (action `login`). The session lasts 6 hours; every later request re-checks the Users sheet, so a disabled user or changed role takes effect at once.
+- Apps Script verifies the token and checks the email in the Users sheet.
 - The display name is the full name stored in the Users sheet.
-- When a join request is approved, a user row is created with status `invited`. It becomes `active` at the first successful sign-in.
+- When a join request is approved (by the coach of that sport or an admin, in the members area), a Users row is created with role `player` and status `invited`. If the person already has a row it is reused; coach and admin rows keep their role.
+- Users, roles, coaches (CoachSports), sports, events, achievements and gallery are managed **directly in the Sheet** by the admin; there are no backend actions for them.
+- Set `status` to `disabled` to remove access.
+- A player sees training and matches for their own sport and team (rows with an empty team are for every team of the sport). A player whose team is `no-preference` therefore sees only the all-teams rows until an admin sets a team in Users.
+- The Users row becomes `active` at the first successful sign-in.
 
 ## Private vs public data (rule)
 The following is **PRIVATE**:
