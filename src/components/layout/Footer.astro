@@ -1,4 +1,44 @@
 ---
-// Site footer.
+// Site footer, the same on every page.
+import Icon from '../ui/Icon.astro';
+import { getSite, telHref } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { clubName, tagline, footer } = getSite();
+const { contact, social, links, copyright } = footer;
+const iconFor = (name) => name.toLowerCase();
 ---
-<div data-component="Footer"></div>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__about">
+      <p class="footer__name">{clubName}</p>
+      <p>{tagline}</p>
+    </div>
+    <address class="footer__contact">
+      <h2 class="footer__title">Contact</h2>
+      <ul>
+        <li><Icon name="mail" size={18} /> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><Icon name="phone" size={18} /> <a href={telHref(contact.phone)}>{contact.phone}</a></li>
+        <li><Icon name="pin" size={18} /> <span>{contact.location}</span></li>
+      </ul>
+    </address>
+    <div class="footer__social">
+      <h2 class="footer__title">Follow us</h2>
+      <ul>
+        {social.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} (opens in a new tab)`}>
+              <Icon name={iconFor(s.name)} size={22} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>{copyright}</p>
+    <ul>
+      {links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</footer>

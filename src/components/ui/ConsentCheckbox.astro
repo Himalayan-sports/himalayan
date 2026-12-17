@@ -1,4 +1,8 @@
 ---
-// Consent checkbox for forms.
+// Consent checkbox for forms. The label may contain a link, so it is passed as a slot.
+const { name, id = name, required = true } = Astro.props;
 ---
-<div data-component="ConsentCheckbox"></div>
+<div class="check">
+  <input type="checkbox" id={id} name={name} required={required} />
+  <label for={id}><slot /></label>
+</div>

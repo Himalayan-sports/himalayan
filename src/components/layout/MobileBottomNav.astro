@@ -1,4 +1,54 @@
 ---
-// Bottom navigation bar shown on mobile.
+// Fixed bottom bar below 768px. Join Us is the highlighted centre item.
+// Sports go into a "More" sheet (a <details> element, so it works without JavaScript).
+import Icon from '../ui/Icon.astro';
+import { getSite, getNavLinks } from '../../lib/data.js';
+import { url, isActive } from '../../lib/url.js';
+
+const site = getSite();
+const pathname = Astro.url.pathname;
+const links = getNavLinks();
+const sportLinks = links.filter((l) => l.sport);
+const staticLinks = links.filter((l) => !l.sport);
+const iconFor = { '/': 'home', '/gallery': 'gallery', '/login': 'login' };
+
+// Items: static links, with Join Us in the centre.
+const items = staticLinks.map((l) => ({ ...l, icon: iconFor[l.href] || 'sport' }));
+if (site.joinRequest.enabled) {
+  items.splice(Math.ceil(items.length / 2), 0, { label: site.joinRequest.label, href: '/join', icon: 'join', join: true });
+}
+// More than 5 items in total -> sports move into the More sheet.
+const total = items.length + sportLinks.length;
+const useMore = total > 5 && sportLinks.length > 0;
+const bar = useMore ? items : [...items.slice(0, Math.ceil(items.length / 2)), ...sportLinks.map((l) => ({ ...l, icon: 'sport' })), ...items.slice(Math.ceil(items.length / 2))];
+const moreActive = useMore && sportLinks.some((l) => isActive(pathname, l.href));
 ---
-<div data-component="MobileBottomNav"></div>
+<nav class="bottom-nav" aria-label="Main (mobile)">
+  <ul>
+    {bar.map((l) => (
+      <li class={l.join ? 'bottom-nav__join' : undefined}>
+        <a href={url(l.href)} aria-current={isActive(pathname, l.href) ? 'page' : undefined}>
+          <Icon name={l.icon} size={l.join ? 26 : 22} />
+          <span>{l.label}</span>
+        </a>
+      </li>
+    ))}
+    {useMore && (
+      <li class="bottom-nav__more">
+        <details>
+          <summary aria-current={moreActive ? 'page' : undefined}>
+            <Icon name="more" size={22} />
+            <span>More</span>
+          </summary>
+          <ul class="more-sheet">
+            {sportLinks.map((l) => (
+              <li>
+                <a href={url(l.href)} aria-current={isActive(pathname, l.href) ? 'page' : undefined}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    )}
+  </ul>
+</nav>

@@ -1,4 +1,29 @@
 ---
-// Top navigation bar (desktop).
+// Top navigation bar (desktop, not sticky). On small screens only the brand shows;
+// the links move to MobileBottomNav.
+import Button from '../ui/Button.astro';
+import { getSite, getNavLinks } from '../../lib/data.js';
+import { url, isActive } from '../../lib/url.js';
+
+const site = getSite();
+const links = getNavLinks();
+const pathname = Astro.url.pathname;
 ---
-<div data-component="Navbar"></div>
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a class="brand" href={url('/')}>
+      <img src={url(site.logo)} alt="" width="40" height="40" />
+      <span>{site.clubName}</span>
+    </a>
+    <nav class="navbar__nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={url(l.href)} aria-current={isActive(pathname, l.href) ? 'page' : undefined}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+      {site.joinRequest.enabled && <Button href="/join">{site.joinRequest.label}</Button>}
+    </nav>
+  </div>
+</header>
