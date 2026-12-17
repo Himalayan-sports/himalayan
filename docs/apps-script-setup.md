@@ -14,7 +14,7 @@ This guide sets up the private backend of the club website: a Google Sheet (the 
    - `Code.gs` already exists. Rename it to `Config` (click the three dots next to it, then **Rename**) and paste the contents of `Config.gs` into it.
    - For every other `.gs` file (`Setup`, `Main`, `Utils`, `Auth`, `Users`, `Email`, `Requests`, `PrivateData`, `Training`, `Matches`, `Tests`): click the **+** next to **Files**, choose **Script**, type the name without `.gs`, press Enter, delete the empty function that appears and paste the file contents.
    - Open `appsscript.json` in the file list and replace everything in it with the contents of `apps-script/appsscript.json`.
-4. Click the **Save** icon (disk). The order of the files does not matter.
+4. Click the **Save** icon (disk). The order of the files in the list does not matter; the code works whichever file loads first.
 
 ## 3. Create the tabs (run `setupSheet`)
 1. At the top, in the function drop-down choose **setupSheet** and click **Run**.
