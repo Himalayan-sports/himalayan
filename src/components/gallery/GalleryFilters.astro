@@ -1,14 +1,14 @@
 ---
 // Filter buttons, generated from the gallery data: sport, year / event, category.
 // Only shown when JavaScript is on (the filtering itself is added by src/scripts/gallery.js).
-import { getGallery, getSport } from '../../lib/data.js';
+import { getGallery, getSport, getSports } from '../../lib/data.js';
 
 const items = getGallery();
 const unique = (list) => [...new Set(list.filter(Boolean))];
 const categoryLabels = { sport: 'Sports', event: 'Events', achievement: 'Achievements and trophies' };
 
 const groups = [
-  { key: 'sport', label: 'Sport', options: unique(items.map((g) => g.sport)).map((v) => ({ value: v, label: getSport(v)?.name || v })) },
+  { key: 'sport', label: 'Sport', options: (() => { const used = unique(items.map((g) => g.sport)); const ordered = getSports().map((s) => s.slug).filter((v) => used.includes(v)); return [...ordered, ...used.filter((v) => !ordered.includes(v))].map((v) => ({ value: v, label: getSport(v)?.name || v })); })() },
   {
     key: 'period',
     label: 'Year or event',
