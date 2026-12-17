@@ -4,14 +4,14 @@ import Icon from '../ui/Icon.astro';
 import { getSite, telHref } from '../../lib/data.js';
 import { url } from '../../lib/url.js';
 
-const { clubName, tagline, footer } = getSite();
+const { clubName, tagline, logo, footer } = getSite();
 const { contact, social, links, copyright } = footer;
 const iconFor = (name) => name.toLowerCase();
 ---
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__about">
-      <p class="footer__name">{clubName}</p>
+      <p class="footer__name"><img class="footer__logo" src={url(logo)} alt={clubName} height="40" /> <span>{clubName}</span></p>
       <p>{tagline}</p>
     </div>
     <address class="footer__contact">

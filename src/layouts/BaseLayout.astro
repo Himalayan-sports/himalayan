@@ -27,7 +27,7 @@ const ogImage = new URL(url(site.logo), Astro.site).href;
     <meta name="theme-color" content={site.theme.secondary} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type={site.logo.endsWith('.svg') ? 'image/svg+xml' : 'image/png'} href={url(site.logo)} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.clubName} />
     <meta property="og:title" content={fullTitle} />
