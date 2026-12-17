@@ -1,0 +1,18 @@
+{
+  "links": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "Login",
+      "href": "/login"
+    }
+  ],
+  "sportsLinksFrom": "sports.json",
+  "note": "Sports links (Football, Kids Football, Volleyball Men, Volleyball Women) are generated from sports.json; only static links live here."
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "football",
+    "name": "Football",
+    "slug": "football",
+    "shortDescription": "Two adult men's teams, red and blue, with several tournament wins.",
+    "description": "Football at HSC is for players aged 16 and up. We have two adult men's teams, red and blue, who train together. Over the years the teams have won several tournaments. Our coach is Sudarshan Bhandari.",
+    "minAge": 16,
+    "maxAge": null,
+    "teams": [
+      {
+        "name": "Red",
+        "note": "Adult men's team. Trains together with Blue."
+      },
+      {
+        "name": "Blue",
+        "note": "Adult men's team. Trains together with Red."
+      }
+    ],
+    "coachIds": [
+      "coach-sudarshan-bhandari"
+    ],
+    "image": "/images/sports/football-hero.svg",
+    "icon": "/images/sports/football-icon.svg",
+    "featured": true,
+    "priority": 1
+  },
+  {
+    "id": "kids-football",
+    "name": "Kids Football",
+    "slug": "kids-football",
+    "shortDescription": "Football for young players aged 6 to 16.",
+    "description": "",
+    "minAge": 6,
+    "maxAge": 16,
+    "teams": [],
+    "coachIds": [],
+    "image": "/images/sports/kids-football-hero.svg",
+    "icon": "/images/sports/kids-football-icon.svg",
+    "featured": false,
+    "priority": 2
+  },
+  {
+    "id": "volleyball-men",
+    "name": "Volleyball Men",
+    "slug": "volleyball-men",
+    "shortDescription": "Two men's teams, red and blue, playing league games and tournaments.",
+    "description": "Men's volleyball at HSC has two teams, red and blue. The red team plays league games across Finland and tournaments across Europe. The blue team plays Nepali tournaments.",
+    "minAge": null,
+    "maxAge": null,
+    "teams": [
+      {
+        "name": "Red",
+        "note": "Plays league games across Finland and tournaments across Europe."
+      },
+      {
+        "name": "Blue",
+        "note": "Plays Nepali tournaments."
+      }
+    ],
+    "coachIds": [],
+    "image": "/images/sports/volleyball-men-hero.svg",
+    "icon": "/images/sports/volleyball-men-icon.svg",
+    "featured": false,
+    "priority": 3
+  },
+  {
+    "id": "volleyball-women",
+    "name": "Volleyball Women",
+    "slug": "volleyball-women",
+    "shortDescription": "Open to all levels, with two teams and many tournaments.",
+    "description": "Women's volleyball at HSC has no level limits, so everyone is welcome. There are two teams, red and blue. Over the last 2 to 3 years the women have played many tournaments, including the Philippine tournament and several Nepali tournaments.",
+    "minAge": null,
+    "maxAge": null,
+    "teams": [
+      {
+        "name": "Red",
+        "note": ""
+      },
+      {
+        "name": "Blue",
+        "note": ""
+      }
+    ],
+    "coachIds": [],
+    "image": "/images/sports/volleyball-women-hero.svg",
+    "icon": "/images/sports/volleyball-women-icon.svg",
+    "featured": false,
+    "priority": 4
+  }
+]

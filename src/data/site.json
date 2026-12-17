@@ -1,0 +1,80 @@
+{
+  "clubName": "Himalayan Sports Club",
+  "tagline": "Together we train, together we win, together we shine",
+  "logo": "/club-logo-placeholder.svg",
+  "hero": {
+    "mode": "color",
+    "image": "",
+    "video": "",
+    "welcomeText": "Welcome to our Club",
+    "intro": "We are a community of sports enthusiasts. Join us to play, learn, and grow.",
+    "ctaLabel": "Join Us"
+  },
+  "contact": {
+    "email": "himalayanklubi@gmail.com",
+    "phone": "+358442494490",
+    "location": "Helsinki, Finland"
+  },
+  "social": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/himalayan_sc/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/HSCfinland2020"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@himalayansportsclub"
+    }
+  ],
+  "joinRequest": {
+    "enabled": true,
+    "label": "Join Us",
+    "requiresApproval": true,
+    "minAge": 18
+  },
+  "appsScriptUrl": "",
+  "googleClientId": "",
+  "privateDataSource": "appsScript",
+  "theme": {
+    "primary": "#DC2626",
+    "secondary": "#2563EB",
+    "accent": "#F59E0B"
+  },
+  "footer": {
+    "copyright": "© Himalayan Sports Club ry. All rights reserved.",
+    "contact": {
+      "email": "himalayanklubi@gmail.com",
+      "phone": "+358442494490",
+      "location": "Helsinki, Finland"
+    },
+    "social": [
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/himalayan_sc/"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/HSCfinland2020"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@himalayansportsclub"
+      }
+    ],
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      }
+    ]
+  },
+  "about": [
+    "The story of Himalayan Sports Club goes back to 2012, when a group of friends started playing volleyball together in Helsinki. The team grew very popular amongst the Nepalese community and became known as Himalayan Spikes.",
+    "Year after year the team participated in various volleyball tournaments, winning numerous trophies along the way. As more people were welcomed into the team the community grew stronger — and so did the ambition.",
+    "In February 2021, Himalayan Sports Club ry was officially established as a registered non-profit organization in Helsinki, Finland — expanding beyond volleyball to include football and welcoming people of all skill levels.",
+    "Today HSC organizes regular volleyball and football training sessions across the Helsinki metropolitan area. The club aims to provide sports platforms especially for the younger generation while promoting a healthy lifestyle and a greater sense of community among the Nepalese people in Finland."
+  ]
+}

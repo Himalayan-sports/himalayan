@@ -1,88 +1,73 @@
-# Club Platform
+# Himalayan Sports Club website
 
-A configurable sports-club website, split into three independent, separately
-configured parts:
+A static website built with [Astro](https://astro.build) (plain HTML, CSS and vanilla JS). Content lives in JSON files.
 
-```
-himalayan/
-├── frontend/    # Next.js 14 + React 18 + Tailwind — the website (:3000)
-├── backend/      # Express REST API — auth, club config, sports, gallery (:4000)
-└── database/      # SQLite schema, migrations, seed data (a single .sqlite file)
-```
+## Folders
 
-Each has its own `package.json`, its own folder tree (`components/`,
-`config/`, `routes/`, `models/`, …), and its own README with details. This
-file only covers running the three together.
+- `src/data/` – JSON content files (site settings, navigation, sports, coaches, events, gallery).
+- `src/lib/` – `data.js`, the one place that reads the JSON files.
+- `src/layouts/` – the page shell shared by all pages.
+- `src/components/` – reusable building blocks, grouped by area.
+- `src/pages/` – one file per page (`sports/[slug].astro` makes a page per sport).
+- `src/scripts/` – small vanilla JS files.
+- `src/styles/` – CSS files, starting with `theme.css` design tokens.
+- `public/` – files copied as-is (images, favicon, robots.txt).
+- `.github/workflows/` – automatic deployment to GitHub Pages.
+- `_legacy/` – the archived old code (Next.js + Express + SQLite), kept for reference and to be deleted in a later phase.
 
-## Requirements
+## Running the project
 
-- Node.js 18.17+ (works on Node 24)
-- npm 10+ (uses npm workspaces to link the three packages)
-
-## First-time setup
-
-From the repo root:
+Requires Node (see `.nvmrc`).
 
 ```bash
-npm install          # installs frontend + backend + database in one pass
-npm run db:reset      # creates database/data/club.sqlite and seeds it
+npm install
 ```
-
-Copy the example env files before the first run (they are not committed):
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.local.example frontend/.env.local
-```
-
-The defaults work for local development. Set a strong `JWT_SECRET` in
-`backend/.env` for any real deployment.
-
-## Run everything on localhost
 
 ```bash
 npm run dev
 ```
 
-This starts both servers together (via `concurrently`):
-
-| Service  | URL |
-| -------- | --- |
-| Frontend | http://localhost:3000 |
-| Backend API | http://localhost:4000/api |
-
-Or run them separately in two terminals:
-
 ```bash
-npm run dev:backend    # http://localhost:4000
-npm run dev:frontend   # http://localhost:3000
+npm run build
 ```
 
-## Other scripts
+## Data shapes
 
-```bash
-npm run build          # production build of the frontend
-npm run start           # run both in production mode
-npm run db:migrate       # (re)apply database/schema.sql
-npm run db:seed           # refresh seed data only
+`src/data/achievements.json` is an array. It is empty until real results are supplied (do not invent results). Each item:
+
+```json
+{ "id": "", "title": "", "sport": "", "team": "", "year": "", "result": "", "description": "", "image": "" }
 ```
 
-## How the pieces connect
+`sport` is a sport slug from `sports.json`. `team` is the team name (for example "Red"). If no upcoming events exist, the site shows past achievements instead.
 
-```
- browser
-   │
-   ▼
- frontend (Next.js, :3000)
-   │  src/services/*.js  ──HTTP──►  backend (Express, :4000)
-   │                                   │  src/models/*.js
-   │                                   ▼
-   │                               database/data/club.sqlite
-   ▼
- src/config/* static defaults (used when no backend call is needed —
- keeps the public marketing pages workable and statically prerenderable
- even with the API offline)
-```
+`src/data/gallery.json` items have `id`, `title`, `type` ("image" | "video"), `src`, `sport`, `year`, `event`, `category` ("sport" | "event" | "achievement").
 
-See [frontend/README.md](frontend/README.md), [backend/README.md](backend/README.md)
-and [database/README.md](database/README.md) for the full picture of each layer.
+## How content is organised
+
+- **Public data** (sports, coaches, events, achievements, gallery, site settings) lives in `src/data/*.json`.
+- **Private data** lives in a private Google Sheet, read only through Google Apps Script by signed-in users with the right role.
+
+**Private data rule:** training days, times, locations, internal matches, friendly matches and unannounced tournaments are PRIVATE. They must never be in any committed file or in a public or published Sheet. See [docs/roles-and-access.md](docs/roles-and-access.md).
+
+## How to edit content
+
+1. Edit the matching file in `src/data/` (for example `sports.json` for a sport description).
+2. Keep the shapes described in this README. Leave a value empty if it is not known, and add it to [docs/open-items.md](docs/open-items.md).
+3. Put images in `public/images/` and refer to them as `/images/...`.
+4. Run `npm run build` to check, then commit.
+
+## Docs
+
+- [Roles and access](docs/roles-and-access.md)
+- [Google Sheets plan](docs/google-sheets-plan.md)
+- [Join request form](docs/join-request-form.md)
+- [Privacy notes (draft)](docs/privacy-notes.md)
+- [Open items](docs/open-items.md)
+
+## Phases
+
+1. **Phase 1** – skeleton. Done.
+2. **Phase 2** – real content and data. Done.
+3. **Phase 3** – design and code.
+4. **Phase 4** – Google Apps Script backend.

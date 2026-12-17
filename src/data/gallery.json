@@ -1,0 +1,62 @@
+[
+  {
+    "id": "gal-1",
+    "title": "First team celebration",
+    "type": "image",
+    "src": "/images/gallery/football-celebration.svg",
+    "sport": "football",
+    "year": "",
+    "event": "",
+    "category": "sport"
+  },
+  {
+    "id": "gal-2",
+    "title": "Junior training session",
+    "type": "image",
+    "src": "/images/gallery/kids-training.svg",
+    "sport": "kids-football",
+    "year": "",
+    "event": "",
+    "category": "sport"
+  },
+  {
+    "id": "gal-3",
+    "title": "Ladies’ match action",
+    "type": "image",
+    "src": "/images/gallery/volleyball-women.svg",
+    "sport": "volleyball-women",
+    "year": "",
+    "event": "",
+    "category": "sport"
+  },
+  {
+    "id": "gal-4",
+    "title": "Clubhouse renovation",
+    "type": "image",
+    "src": "/images/gallery/clubhouse.svg",
+    "sport": "",
+    "year": "",
+    "event": "",
+    "category": "event"
+  },
+  {
+    "id": "gal-5",
+    "title": "Men’s squad photo",
+    "type": "image",
+    "src": "/images/gallery/volleyball-men.svg",
+    "sport": "volleyball-men",
+    "year": "",
+    "event": "",
+    "category": "sport"
+  },
+  {
+    "id": "gal-6",
+    "title": "Family day 2025",
+    "type": "image",
+    "src": "/images/gallery/family-day.svg",
+    "sport": "",
+    "year": "2025",
+    "event": "",
+    "category": "event"
+  }
+]

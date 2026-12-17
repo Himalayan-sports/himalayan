@@ -1,0 +1,20 @@
+---
+// Base HTML shell shared by every page: head, global styles, navbar, footer.
+const { title = '' } = Astro.props;
+import '../styles/theme.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/utilities.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
