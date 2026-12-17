@@ -1,6 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import { getSite } from '../lib/data.js';
+
+const { contact } = getSite();
 ---
 <BaseLayout title="Privacy">
-  <h1>Privacy</h1>
+  <section class="section" aria-labelledby="privacy-title">
+    <div class="container container--narrow prose">
+      <p class="notice" role="note"><strong>Draft - to be reviewed by the club.</strong></p>
+      <SectionHeading id="privacy-title" level={1} title="Privacy" />
+
+      <h2>Who collects your data</h2>
+      <p>Himalayan Sports Club ry, Helsinki, Finland.</p>
+
+      <h2>What we collect and why</h2>
+      <ul>
+        <li><strong>Join request:</strong> name, age, email, phone, sport, team preference, years played and level. We use this to review your request and to contact you.</li>
+        <li><strong>Signing in:</strong> your full name, email, role, sport and team. We use this to give you access to private club information, such as training schedules. You sign in with Google. The club does not store passwords.</li>
+      </ul>
+
+      <h2>Who can see it</h2>
+      <p>The coach of the sport you ask to join, and the club admins. Nobody else. We do not sell your data or share it with others.</p>
+
+      <h2>How long we keep it</h2>
+      <p>To be confirmed by the club.</p>
+
+      <h2>Your rights and deletion</h2>
+      <p>You can ask to see, correct or delete your data by email: <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+
+      <h2>Contact</h2>
+      <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    </div>
+  </section>
 </BaseLayout>
