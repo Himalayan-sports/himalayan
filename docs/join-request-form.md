@@ -1,6 +1,6 @@
 # Join request form
 
-For adults only. The site says "Join Us" / "join request" (not any other term).
+The form is for adults, but the site does not explain this; the age field handles it. The site says "Join Us" / "join request" (not any other term).
 
 ## Fields
 - name
@@ -12,15 +12,16 @@ For adults only. The site says "Join Us" / "join request" (not any other term).
 - years played
 - level
 
-## Required checkboxes
-- "I am 18 years or older"
+## Required checkbox
 - Privacy consent, with a link to `/privacy`
+
+There is no separate "18 years or older" checkbox; the age field covers it.
 
 ## Spam protection
 A hidden honeypot field. If it is filled, the request is dropped silently.
 
 ## Age rule
-If the age is under 18, the form shows: "This form is for players aged 18 and over. For junior players, please contact the club." Nothing is sent. The server repeats the check and rejects the request.
+If the age is under 18, a short inline message appears next to the age field: "Under 18? Please contact the club officials." Nothing is sent. The server repeats the check and rejects the request.
 
 ## Messages
 - Success: a short confirmation that the request was received and will be reviewed. (Exact wording to be written in Phase 3.)

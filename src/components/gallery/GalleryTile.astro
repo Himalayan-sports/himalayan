@@ -1,0 +1,17 @@
+---
+// One gallery tile. Real photos fill the tile (object-fit cover); placeholders show a calm icon.
+// The caption is a small strip at the bottom. Pass any link attributes (href, data-lightbox ...) through.
+// as="span" renders a non-link tile (used inside another link).
+import Icon from '../ui/Icon.astro';
+import { isPlaceholder } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { item, href, as: Tag = 'a', caption = true, size = 400, ...rest } = Astro.props;
+const placeholder = isPlaceholder(item);
+---
+<Tag class:list={['thumb', { 'thumb--placeholder': placeholder }]} href={Tag === 'a' ? href || url(item.src) : undefined} {...rest}>
+  {placeholder
+    ? <Icon name={item.sport ? 'sport' : 'gallery'} size={32} />
+    : <img src={url(item.src)} alt={item.title} width={size} height={size} loading="lazy" />}
+  {caption && <span class="thumb__caption" aria-hidden={placeholder ? undefined : 'true'}>{item.title}</span>}
+</Tag>

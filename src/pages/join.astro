@@ -2,17 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JoinForm from '../components/forms/JoinForm.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
-import { getSite, getSports, isJunior } from '../lib/data.js';
-import { url } from '../lib/url.js';
+import { getSite } from '../lib/data.js';
 
 const { joinRequest } = getSite();
-const junior = getSports().find(isJunior);
 ---
 <BaseLayout title={joinRequest.label} description="Send a join request to the club.">
   <section class="section" aria-labelledby="join-title">
     <div class="container container--narrow">
-      <SectionHeading id="join-title" level={1} title={joinRequest.label} text={`This form is for players aged ${joinRequest.minAge} and over. A coach will review your request.`} />
-      {junior && <p class="notice"><a href={url(`/sports/${junior.slug}`)}>Looking for junior football? Please contact the club directly.</a></p>}
+      <SectionHeading id="join-title" level={1} title={joinRequest.label} text="Send a join request. A club official will get in touch." />
       {joinRequest.enabled ? <JoinForm /> : <p class="notice">Join requests are not open at the moment.</p>}
     </div>
   </section>

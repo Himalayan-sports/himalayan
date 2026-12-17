@@ -12,7 +12,7 @@ const pathname = Astro.url.pathname;
 <header class="navbar">
   <div class="container navbar__inner">
     <a class="brand" href={url('/')}>
-      <img src={url(site.logo)} alt="" width="40" height="40" />
+      <img class="brand__logo" src={url(site.logo)} alt={site.clubName} height="40" />
       <span>{site.clubName}</span>
     </a>
     <nav class="navbar__nav" aria-label="Main">

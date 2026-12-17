@@ -1,5 +1,6 @@
 ---
 // Grid of gallery items (images and videos). YouTube videos load only after a click.
+import GalleryTile from './GalleryTile.astro';
 import Icon from '../ui/Icon.astro';
 import { getGallery, youtubeId } from '../../lib/data.js';
 import { url } from '../../lib/url.js';
@@ -13,19 +14,19 @@ const items = getGallery();
       return (
         <li data-gallery-item data-sport={g.sport} data-year={g.year} data-event={g.event} data-category={g.category} data-type={g.type}>
           <figure>
-            {g.type === 'image' && (
-              <a class="thumb" href={url(g.src)} data-lightbox data-title={g.title}>
-                <img src={url(g.src)} alt={g.title} width="400" height="400" loading="lazy" />
-              </a>
-            )}
+            {g.type === 'image' && <GalleryTile item={g} href={url(g.src)} data-lightbox data-title={g.title} />}
             {g.type === 'video' && yt && (
-              <button type="button" class="thumb thumb--video" data-youtube-id={yt} data-title={g.title}>
+              <button type="button" class="thumb thumb--placeholder thumb--video" data-youtube-id={yt} data-title={g.title}>
                 <Icon name="play" size={40} />
-                <span class="sr-only">Play video: </span><span class="thumb__title">{g.title}</span>
+                <span class="sr-only">Play video: </span><span class="thumb__caption">{g.title}</span>
               </button>
             )}
-            {g.type === 'video' && !yt && <video controls preload="none" src={url(g.src)} aria-label={g.title}></video>}
-            <figcaption>{g.title}</figcaption>
+            {g.type === 'video' && !yt && (
+              <>
+                <video controls preload="none" src={url(g.src)} aria-label={g.title}></video>
+                <figcaption>{g.title}</figcaption>
+              </>
+            )}
           </figure>
         </li>
       );

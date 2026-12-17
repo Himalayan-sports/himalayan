@@ -1,4 +1,4 @@
-// Join request form: validation, 18+ check, honeypot, double-submit guard, POST to Apps Script.
+// Join request form: validation, age check, honeypot, double-submit guard, POST to Apps Script.
 const form = document.querySelector('#join-form');
 
 if (form) {
@@ -19,11 +19,12 @@ if (form) {
   const errorFor = (field) => {
     const v = field.validity;
     if (v.valueMissing) {
-      if (field.type === 'checkbox') return field.name === 'adult' ? `Please confirm that you are ${minAge} years or older.` : 'Please agree to continue.';
+      if (field.type === 'checkbox') return 'Please agree to continue.';
       return field.tagName === 'SELECT' ? 'Please choose an option.' : 'Please fill in this field.';
     }
     if (v.typeMismatch) return field.type === 'email' ? 'Please enter a valid email address.' : 'Please check this value.';
     if (v.rangeUnderflow || v.rangeOverflow || v.badInput) return 'Please enter a valid number.';
+    if (field.name === 'age' && field.value !== '' && Number(field.value) < minAge) return `Under ${minAge}? Please contact the club officials.`;
     return '';
   };
 
@@ -48,7 +49,8 @@ if (form) {
 
   const fields = [...form.querySelectorAll('input, select, textarea')].filter((f) => !f.closest('.hp'));
   fields.forEach((f) => {
-    f.addEventListener('input', () => f.hasAttribute('aria-invalid') && setError(f, errorFor(f)));
+    // The age message shows as soon as a number under the minimum is typed.
+    f.addEventListener('input', () => (f.hasAttribute('aria-invalid') || f.name === 'age') && setError(f, errorFor(f)));
     f.addEventListener('change', () => f.hasAttribute('aria-invalid') && setError(f, errorFor(f)));
   });
 
@@ -80,13 +82,8 @@ if (form) {
       return;
     }
 
-    // 18+ check (the server repeats it).
+    // Under-18 requests stop above (errorFor, age field). The server repeats the check.
     const age = Number(form.elements.age.value);
-    if (age < minAge) {
-      showMessage('underage');
-      if (live) live.textContent = messages.underage.textContent;
-      return;
-    }
 
     if (!scriptUrl) {
       showMessage('notconnected');
@@ -104,7 +101,6 @@ if (form) {
       team: data.get('team'),
       yearsPlayed: Number(data.get('yearsPlayed')),
       level: data.get('level'),
-      adult: true,
       consent: true,
       website: '',
     };

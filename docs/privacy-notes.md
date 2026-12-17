@@ -6,7 +6,7 @@
 Himalayan Sports Club ry, Helsinki, Finland.
 
 ## What is collected and why
-- Join request: name, age, email, phone, sport, team preference, years played, level. Used to review the request and contact the person.
+- Join request: name, age, email, phone, sport, team preference, years played, level. Used to review the request and contact the person. The age is checked on the form: requests from under-18s are not accepted and the person is asked to contact the club officials. The age is stored with the request like the other details.
 - For people who sign in: full name, email, role, sport and team. Used to give access to private club information (such as training schedules). Sign-in is with Google; no passwords are stored by the club.
 
 ## Who can see it
