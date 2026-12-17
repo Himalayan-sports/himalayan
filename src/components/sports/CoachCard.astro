@@ -1,4 +1,16 @@
 ---
-// Card showing one coach.
+// Card showing one coach. Without a photo, the initials are shown.
+import Card from '../ui/Card.astro';
+import { url } from '../../lib/url.js';
+
+const { coach } = Astro.props;
+const initials = coach.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 ---
-<div data-component="CoachCard"></div>
+<Card class="coach">
+  {coach.image
+    ? <img class="coach__photo" src={url(coach.image)} alt={coach.name} width="96" height="96" loading="lazy" />
+    : <span class="coach__photo coach__photo--initials" aria-hidden="true">{initials}</span>}
+  <h3>{coach.name}</h3>
+  {coach.role && <p class="meta">{coach.role}</p>}
+  {coach.description && <p>{coach.description}</p>}
+</Card>

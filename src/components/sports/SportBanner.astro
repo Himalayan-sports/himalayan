@@ -1,4 +1,19 @@
 ---
-// Banner at the top of a sport page.
+// Banner at the top of a sport page. The join button is hidden for junior sports.
+import Button from '../ui/Button.astro';
+import Badge from '../ui/Badge.astro';
+import { getSite, ageText, isJunior } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { sport } = Astro.props;
+const { joinRequest } = getSite();
 ---
-<div data-component="SportBanner"></div>
+<section class="banner" aria-labelledby="sport-title">
+  {sport.image && <img class="banner__img" src={url(sport.image)} alt={`${sport.name} artwork`} width="1200" height="675" />}
+  <div class="container banner__text">
+    {ageText(sport) && <Badge variant="red">{ageText(sport)}</Badge>}
+    <h1 id="sport-title">{sport.name}</h1>
+    {sport.shortDescription && <p>{sport.shortDescription}</p>}
+    {joinRequest.enabled && !isJunior(sport) && <Button href="/join">{joinRequest.label}</Button>}
+  </div>
+</section>

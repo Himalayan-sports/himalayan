@@ -1,12 +1,60 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getSports } from '../../lib/data.js';
+import SportBanner from '../../components/sports/SportBanner.astro';
+import SportAbout from '../../components/sports/SportAbout.astro';
+import CoachCard from '../../components/sports/CoachCard.astro';
+import ScheduleList from '../../components/sports/ScheduleList.astro';
+import SportGallery from '../../components/sports/SportGallery.astro';
+import EventCard from '../../components/sports/EventCard.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { getSports, getSite, getCoachesForSport, getEventsForSport, isJunior, telHref } from '../../lib/data.js';
 
 export function getStaticPaths() {
   return getSports().map((sport) => ({ params: { slug: sport.slug }, props: { sport } }));
 }
 const { sport } = Astro.props;
+const { contact } = getSite();
+const coaches = getCoachesForSport(sport);
+const events = getEventsForSport(sport.slug);
+const junior = isJunior(sport);
 ---
-<BaseLayout title="Sport">
-  <h1>Sport</h1>
+<BaseLayout title={sport.name} description={sport.shortDescription || undefined}>
+  <SportBanner sport={sport} />
+  <SportAbout sport={sport} />
+  {junior && (
+    <section class="section" aria-labelledby="junior-title">
+      <div class="container container--narrow">
+        <div class="notice" role="note">
+          <h2 id="junior-title">Joining</h2>
+          <p>Junior players are guided directly by our coaches. Please contact the club to ask about joining.</p>
+          <p>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+            <a href={telHref(contact.phone)}>{contact.phone}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+  {coaches.length > 0 && (
+    <section class="section section--tint" aria-labelledby="coaches-title">
+      <div class="container">
+        <SectionHeading id="coaches-title" title={coaches.length > 1 ? 'Coaches' : 'Coach'} />
+        <ul class="grid grid--3">
+          {coaches.map((c) => <li><CoachCard coach={c} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+  {!junior && <ScheduleList sport={sport} />}
+  {events.length > 0 && (
+    <section class="section" aria-labelledby="sport-events-title">
+      <div class="container">
+        <SectionHeading id="sport-events-title" title="Events" />
+        <ul class="grid grid--3">
+          {events.map((e) => <li><EventCard event={e} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+  <SportGallery sport={sport} />
 </BaseLayout>
