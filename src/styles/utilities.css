@@ -1,1 +1,10 @@
 /* Utilities: small single-purpose helper classes. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Shown only when JavaScript is running (class "js" is set on <html> in BaseLayout). */
+.js-only { display: none !important; }
+.js .js-only { display: revert !important; }
+.js .js-only[data-gallery-filters] { display: flex !important; }
+.meta { color: var(--color-text-muted); font-size: var(--text-sm); }
+.skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 100; background: var(--color-white); color: var(--color-blue-dark); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+.skip-link:focus { top: var(--space-4); }
+[hidden] { display: none !important; }
