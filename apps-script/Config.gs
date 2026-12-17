@@ -22,7 +22,7 @@ var SHEETS = {
 // Column order per sheet, exactly as in docs/google-sheets-plan.md.
 var COLUMNS = {
   Users: ['id', 'fullName', 'email', 'role', 'sport', 'team', 'status', 'createdAt'],
-  JoinRequests: ['id', 'createdAt', 'name', 'age', 'email', 'phone', 'sport', 'team', 'yearsPlayed', 'level', 'status', 'reviewedBy', 'notes'],
+  JoinRequests: ['id', 'createdAt', 'name', 'age', 'email', 'phone', 'sport', 'team', 'yearsPlayed', 'level', 'status', 'reviewedBy', 'notes', 'reviewedAt'],
   Training: ['id', 'sport', 'team', 'day', 'startTime', 'endTime', 'locationName', 'notes'],
   InternalMatches: ['id', 'sport', 'team', 'date', 'time', 'opponent', 'location', 'notes'],
   Events: ['id', 'title', 'sport', 'date', 'endDate', 'time', 'location', 'description', 'image'],
@@ -49,6 +49,7 @@ var ALL_SPORTS = ['football', 'volleyball-men', 'volleyball-women', 'kids-footba
 var TEAMS = ['red', 'blue', 'no-preference'];
 var LEVELS = ['beginner', 'intermediate', 'advanced'];
 
+var DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 var EVENT_TYPES = ['image', 'video'];
 var GALLERY_CATEGORIES = ['sport', 'event', 'achievement'];
 
@@ -59,6 +60,8 @@ var LIMITS = {
   MAX_AGE: 120,
   MAX_YEARS_PLAYED: 80,
   MAX_BODY_CHARS: 10000,
+  RECENT_REQUEST_DAYS: 60,
+  HIDE_MATCHES_AFTER_DAYS: 14,
   LOCK_WAIT_MS: 20000,
   FIELD: {
     name: 100,
@@ -68,6 +71,13 @@ var LIMITS = {
     team: 20,
     level: 20,
     website: 200,
+    note: 300,
+    day: 12,
+    time: 5,
+    date: 10,
+    location: 100,
+    opponent: 100,
+    id: 40,
     idToken: 4096,
     sessionToken: 200
   }
@@ -89,5 +99,7 @@ var MESSAGES = {
   FORBIDDEN: 'You do not have access to this.',
   UNKNOWN_ACTION: 'Unknown action.',
   TOO_MANY: 'Too many requests. Please try again tomorrow or contact the club.',
+  ALREADY_REVIEWED: 'This request has already been reviewed.',
+  REENABLE: 'This account is disabled. Please ask an admin.',
   BUSY: 'The service is busy. Please try again in a moment.'
 };

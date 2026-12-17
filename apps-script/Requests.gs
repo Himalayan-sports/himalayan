@@ -103,3 +103,120 @@ function actionJoinRequest(body) {
   if (saved) sendJoinRequestNotification(req);
   return okResponse_();
 }
+
+// ---------------------------------------------------------------------------
+// Review (coach for own sports, admin for all)
+// ---------------------------------------------------------------------------
+
+function requestForOutput_(r) {
+  return {
+    id: String(r.id), createdAt: String(r.createdAt), name: String(r.name), age: Number(r.age) || 0,
+    email: String(r.email), phone: String(r.phone), sport: String(r.sport), team: String(r.team),
+    yearsPlayed: Number(r.yearsPlayed) || 0, level: String(r.level), status: String(r.status),
+    reviewedBy: String(r.reviewedBy), reviewedAt: String(r.reviewedAt)
+  };
+}
+
+/**
+ * Pure: which requests a profile may see. Pending ones always; reviewed ones only when recent
+ * (cutoffText is a yyyy-MM-dd text; compared with reviewedAt or createdAt). Newest first, pending first.
+ */
+function selectRequestsForProfile_(profile, rows, cutoffText) {
+  var out = rows.filter(function (r) {
+    if (!hasSportAccess_(profile, String(r.sport).toLowerCase(), 'manage')) return false;
+    if (String(r.status) === REQUEST_STATUS.PENDING) return true;
+    var when = String(r.reviewedAt || r.createdAt);
+    return when.slice(0, 10) >= cutoffText;
+  });
+  out.sort(function (a, b) {
+    var pa = String(a.status) === REQUEST_STATUS.PENDING ? 0 : 1;
+    var pb = String(b.status) === REQUEST_STATUS.PENDING ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    return String(b.createdAt) < String(a.createdAt) ? -1 : 1;
+  });
+  return out;
+}
+
+/** Action "listRequests". */
+function actionListRequests(body) {
+  var profile = requireSession(body.sessionToken);
+  requireRole(profile, [ROLES.COACH, ROLES.ADMIN]);
+  var cutoff = addDaysText_(todayKey_(), -LIMITS.RECENT_REQUEST_DAYS);
+  var list = selectRequestsForProfile_(profile, readRows_(SHEETS.JOIN_REQUESTS, true), cutoff).map(requestForOutput_);
+  return okResponse_({ requests: list });
+}
+
+/**
+ * Pure rules for a review. Throws HscError when not allowed.
+ * existingUser is the Users row with the same email (or null).
+ */
+function assertCanReview_(profile, request, decision, existingUser) {
+  if (decision !== 'approve' && decision !== 'reject') fail_(MESSAGES.INVALID_REQUEST, 'invalid');
+  if (!request) fail_(MESSAGES.FORBIDDEN, 'forbidden'); // same answer as "not yours": no hints
+  requireRole(profile, [ROLES.COACH, ROLES.ADMIN]);
+  requireSportAccess(profile, String(request.sport).toLowerCase(), 'manage');
+  if (String(request.status) !== REQUEST_STATUS.PENDING) fail_(MESSAGES.ALREADY_REVIEWED, 'reviewed');
+  if (decision === 'approve' && existingUser &&
+      String(existingUser.status).toLowerCase() === USER_STATUS.DISABLED && profile.role !== ROLES.ADMIN) {
+    fail_(MESSAGES.REENABLE, 'forbidden');
+  }
+}
+
+/** Action "reviewRequest": body {requestId, decision: "approve"|"reject", note?}. */
+function actionReviewRequest(body) {
+  var profile = requireSession(body.sessionToken);
+  requireRole(profile, [ROLES.COACH, ROLES.ADMIN]);
+  var id = cleanString(body.requestId, LIMITS.FIELD.id);
+  var decision = typeof body.decision === 'string' ? body.decision : '';
+  if (typeof body.note === 'string' && tooLong(body.note, LIMITS.FIELD.note)) fail_(MESSAGES.INVALID_REQUEST, 'invalid');
+  var note = cleanString(body.note, LIMITS.FIELD.note);
+  if (note && looksLikeFormula_(note)) fail_(MESSAGES.INVALID_REQUEST, 'invalid');
+
+  var approvedFor = withLock(function () {
+    var request = null;
+    readRows_(SHEETS.JOIN_REQUESTS).forEach(function (r) {
+      if (id && String(r.id) === id) request = r;
+    });
+    var existing = request ? findUserByEmail(String(request.email)) : null;
+    assertCanReview_(profile, request, decision, existing);
+
+    var now = nowText_();
+    var cols = COLUMNS.JoinRequests;
+    var sheet = getSheet_(SHEETS.JOIN_REQUESTS);
+    var set = function (col, value) {
+      sheet.getRange(request._row, cols.indexOf(col) + 1).setValue(safeCell(value));
+    };
+    var approved = decision === 'approve';
+
+    if (approved) {
+      var email = normalizeEmail(String(request.email));
+      if (!existing) {
+        appendRow_(SHEETS.USERS, {
+          id: generateId('usr'), fullName: String(request.name), email: email, role: ROLES.PLAYER,
+          sport: String(request.sport), team: String(request.team), status: USER_STATUS.INVITED, createdAt: now
+        });
+      } else {
+        var uc = COLUMNS.Users;
+        var usheet = getSheet_(SHEETS.USERS);
+        var role = String(existing.role).toLowerCase();
+        // Only players get their sport and team updated; coach and admin rows keep their data.
+        if (role === ROLES.PLAYER) {
+          usheet.getRange(existing._row, uc.indexOf('sport') + 1).setValue(safeCell(String(request.sport)));
+          usheet.getRange(existing._row, uc.indexOf('team') + 1).setValue(safeCell(String(request.team)));
+        }
+        if (String(existing.status).toLowerCase() === USER_STATUS.DISABLED) {
+          usheet.getRange(existing._row, uc.indexOf('status') + 1).setValue(USER_STATUS.INVITED); // admin only (checked above)
+        }
+      }
+    }
+    set('status', approved ? REQUEST_STATUS.APPROVED : REQUEST_STATUS.REJECTED);
+    set('reviewedBy', profile.email);
+    set('reviewedAt', now);
+    if (note) set('notes', note);
+    return approved ? { email: String(request.email), name: String(request.name) } : null;
+  });
+
+  // Approval email goes to the player. Rejected requests are never emailed.
+  if (approvedFor) sendApprovalEmail(approvedFor.email, approvedFor.name);
+  return okResponse_();
+}

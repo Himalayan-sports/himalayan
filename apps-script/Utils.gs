@@ -128,12 +128,14 @@ function getSheet_(name) {
 }
 
 /** Reads all rows of a sheet as objects (keys from COLUMNS). Adds _row (sheet row number). */
-function readRows_(name) {
+function readRows_(name, asText) {
   var cols = COLUMNS[name];
   var sheet = getSheet_(name);
   var last = sheet.getLastRow();
   if (last < 2) return [];
-  var values = sheet.getRange(2, 1, last - 1, cols.length).getValues();
+  var range = sheet.getRange(2, 1, last - 1, cols.length);
+  // asText: values exactly as shown in the Sheet (no Date objects for dates and times).
+  var values = asText ? range.getDisplayValues() : range.getValues();
   return values.map(function (row, i) {
     var o = { _row: i + 2 };
     cols.forEach(function (c, j) {
@@ -151,4 +153,24 @@ function appendRow_(name, obj) {
     return v === undefined || v === null ? '' : safeCell(v);
   });
   getSheet_(name).appendRow(row);
+}
+
+/** Overwrites one row (sheet row number) with the object's values (cleaned). Caller holds the lock. */
+function updateRow_(name, rowNumber, obj) {
+  var cols = COLUMNS[name];
+  var row = cols.map(function (c) {
+    var v = obj[c];
+    return v === undefined || v === null ? '' : safeCell(v);
+  });
+  getSheet_(name).getRange(rowNumber, 1, 1, cols.length).setValues([row]);
+}
+
+/** Deletes one row (sheet row number). Caller holds the lock. */
+function deleteRow_(name, rowNumber) {
+  getSheet_(name).deleteRow(rowNumber);
+}
+
+/** Text that must not start like a formula. */
+function looksLikeFormula_(s) {
+  return /^[=+\-@]/.test(s);
 }

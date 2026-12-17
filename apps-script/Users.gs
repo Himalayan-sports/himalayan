@@ -91,11 +91,16 @@ function requireRole(session, allowedRoles) {
  * level "manage": admin any sport, coach own sports, players never.
  */
 function requireSportAccess(session, sport, level) {
+  if (!hasSportAccess_(session, sport, level)) fail_(MESSAGES.FORBIDDEN, 'forbidden');
+}
+
+/** Same rules as requireSportAccess, but returns true or false. */
+function hasSportAccess_(session, sport, level) {
   var s = cleanString(String(sport || ''), LIMITS.FIELD.sport).toLowerCase();
-  if (!session || !s) fail_(MESSAGES.FORBIDDEN, 'forbidden');
-  if (session.role === ROLES.ADMIN) return;
+  if (!session || !s || !session.sports) return false;
+  if (session.role === ROLES.ADMIN) return true;
   var mine = session.sports.indexOf(s) !== -1;
-  if (session.role === ROLES.COACH && mine) return;
-  if (session.role === ROLES.PLAYER && level !== 'manage' && mine) return;
-  fail_(MESSAGES.FORBIDDEN, 'forbidden');
+  if (session.role === ROLES.COACH) return mine;
+  if (session.role === ROLES.PLAYER) return level !== 'manage' && mine;
+  return false;
 }

@@ -1,4 +1,4 @@
-# Apps Script backend (part A)
+# Apps Script backend
 
 Google Apps Script web app for the club site. Copy the `.gs` files and `appsscript.json` into a script project bound to the private Google Sheet.
 
@@ -9,5 +9,5 @@ Google Apps Script web app for the club site. Copy the `.gs` files and `appsscri
 4. Run `runTests()` to check the pure helpers.
 5. Deploy > New deployment > Web app (execute as you, access anyone). Put the web app URL in `site.json` `appsScriptUrl`.
 
-## Actions in part A
-`joinRequest` and `login` are public. `me` and `logout` need `sessionToken` in the JSON body. Responses are `{ok, data?, error?}`; `login` also returns `sessionToken` at the top level because `src/scripts/auth.js` reads it there.
+## Actions
+`joinRequest` and `login` are public. All others need `sessionToken` in the JSON body: `me`, `logout`, `listRequests`, `reviewRequest`, `getPrivateData`, `updateTraining`, `updateMatch`. See `docs/apps-script-api.md`. Full setup: `docs/apps-script-setup.md`.

@@ -4,7 +4,17 @@
  */
 
 function siteUrl_() {
-  return getProp_(PROP.SITE_URL).replace(/\/+$/, '');
+  return getProp_(PROP.SITE_URL);
+}
+
+/**
+ * SITE_URL may be the site address or the members page address. Returns the members and login
+ * links (pure; tested). Empty strings when SITE_URL is not set.
+ */
+function siteLinks_(siteUrl) {
+  var base = String(siteUrl || '').trim().replace(/\/+$/, '').replace(/\/members$/, '');
+  if (!/^https?:\/\//.test(base)) return { members: '', login: '' };
+  return { members: base + '/members/', login: base + '/login/' };
 }
 
 /** Sends one email to many people in BCC. Returns true if sent. Never throws. */
@@ -51,8 +61,7 @@ function buildJoinNotificationBody(req, membersUrl) {
 
 function sendJoinRequestNotification(req) {
   var recipients = getCoachEmailsForSport(req.sport).concat(getAdminEmails());
-  var base = siteUrl_();
-  var membersUrl = base ? base + '/members' : '(members area)';
+  var membersUrl = siteLinks_(siteUrl_()).members || '(members area)';
   return sendBcc_(recipients, 'New join request: ' + req.sport, buildJoinNotificationBody(req, membersUrl));
 }
 
@@ -62,7 +71,7 @@ function buildApprovalBody(name, loginUrl) {
     '',
     'Your join request has been approved. Welcome to Himalayan Sports Club!',
     '',
-    'You can now sign in with this Google account to see the members area:',
+    'You can now sign in to the members area. Please use the Google account of this email address:',
     loginUrl,
     '',
     'Himalayan Sports Club'
@@ -71,8 +80,7 @@ function buildApprovalBody(name, loginUrl) {
 
 /** Used by the review action (part B). */
 function sendApprovalEmail(email, name) {
-  var base = siteUrl_();
-  var loginUrl = base ? base + '/login' : '(login page)';
+  var loginUrl = siteLinks_(siteUrl_()).login || '(login page)';
   try {
     if (!isValidEmail(email) || MailApp.getRemainingDailyQuota() < 1) return false;
     MailApp.sendEmail({

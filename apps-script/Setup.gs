@@ -8,7 +8,7 @@ var COLUMN_WIDTHS_ = {
   status: 120, createdAt: 160, age: 60, phone: 140, yearsPlayed: 90, level: 110, reviewedBy: 180,
   notes: 260, day: 100, startTime: 90, endTime: 90, locationName: 200, date: 110, endDate: 110,
   time: 90, opponent: 160, location: 200, title: 220, description: 320, image: 220, src: 260,
-  year: 70, result: 160, type: 90, event: 160, category: 110, key: 200, value: 320
+  reviewedAt: 160, year: 70, result: 160, type: 90, event: 160, category: 110, key: 200, value: 320
 };
 
 function setupSheet() {
@@ -31,10 +31,17 @@ function setupSheet() {
     applyValidation_(sheet, name, cols);
   });
 
-  // Timestamps stay plain text so Sheets does not convert them.
-  [SHEETS.USERS, SHEETS.JOIN_REQUESTS].forEach(function (name) {
-    var col = COLUMNS[name].indexOf('createdAt') + 1;
-    getSheet_(name).getRange(2, col, 998, 1).setNumberFormat('@');
+  // Timestamps, days, dates and times stay plain text so Sheets does not convert them.
+  var textColumns = {
+    Users: ['createdAt'],
+    JoinRequests: ['createdAt', 'reviewedAt'],
+    Training: ['day', 'startTime', 'endTime'],
+    InternalMatches: ['date', 'time']
+  };
+  Object.keys(textColumns).forEach(function (name) {
+    textColumns[name].forEach(function (c) {
+      getSheet_(name).getRange(2, COLUMNS[name].indexOf(c) + 1, 998, 1).setNumberFormat('@');
+    });
   });
 
   console.log('setupSheet done. Run checkSetup() next.');
