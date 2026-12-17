@@ -1,4 +1,17 @@
 ---
-// Small gallery strip shown near the hero.
+// Small overlay card in the hero: three gallery pictures linking to the gallery page.
+import { getGallery } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const items = getGallery().filter((g) => g.type === 'image').slice(0, 3);
 ---
-<div data-component="GalleryPreview"></div>
+{items.length > 0 && (
+  <a class="gallery-preview" href={url('/gallery')} aria-label="Open the gallery">
+    <ul>
+      {items.map((g) => (
+        <li><img src={url(g.src)} alt={g.title} width="160" height="160" loading="lazy" /></li>
+      ))}
+    </ul>
+    <span class="gallery-preview__label">Gallery</span>
+  </a>
+)}

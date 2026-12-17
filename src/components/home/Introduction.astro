@@ -1,4 +1,17 @@
 ---
-// Short club introduction section.
+// Short club introduction: the "about" paragraphs from site.json.
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getSite } from '../../lib/data.js';
+
+const { about, clubName } = getSite();
 ---
-<div data-component="Introduction"></div>
+{about.length > 0 && (
+  <section class="section" aria-labelledby="about-title" data-reveal>
+    <div class="container container--narrow">
+      <SectionHeading id="about-title" title={`About ${clubName}`} />
+      <div class="prose">
+        {about.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+)}

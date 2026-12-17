@@ -1,4 +1,23 @@
 ---
-// Home page hero section.
+// Home page hero. Background mode comes from site.json: "color" (default), "image" or "video".
+import Button from '../ui/Button.astro';
+import GalleryPreview from './GalleryPreview.astro';
+import { getSite } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { hero, tagline, joinRequest } = getSite();
+const mode = hero.mode === 'image' && hero.image ? 'image' : hero.mode === 'video' && hero.video ? 'video' : 'color';
 ---
-<div data-component="Hero"></div>
+<section class={`hero hero--${mode}`} aria-labelledby="hero-title">
+  {mode === 'image' && <img class="hero__bg" src={url(hero.image)} alt="" />}
+  {mode === 'video' && <video class="hero__bg" src={url(hero.video)} autoplay muted loop playsinline aria-hidden="true"></video>}
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 id="hero-title">{hero.welcomeText}</h1>
+      <p class="hero__tagline">{tagline}</p>
+      <p class="hero__intro">{hero.intro}</p>
+      {joinRequest.enabled && <Button href="/join">{hero.ctaLabel || joinRequest.label}</Button>}
+    </div>
+    <GalleryPreview />
+  </div>
+</section>
