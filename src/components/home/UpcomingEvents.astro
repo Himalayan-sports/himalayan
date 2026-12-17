@@ -1,4 +1,18 @@
 ---
-// List of upcoming events.
+// Upcoming events. Hidden when there are none.
+import EventCard from '../sports/EventCard.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getUpcomingEvents } from '../../lib/data.js';
+
+const events = getUpcomingEvents();
 ---
-<div data-component="UpcomingEvents"></div>
+{events.length > 0 && (
+  <section class="section" aria-labelledby="events-title" data-reveal>
+    <div class="container">
+      <SectionHeading id="events-title" title="Upcoming events" />
+      <ul class="grid grid--3">
+        {events.map((e) => <li><EventCard event={e} /></li>)}
+      </ul>
+    </div>
+  </section>
+)}

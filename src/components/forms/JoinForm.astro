@@ -1,4 +1,47 @@
 ---
-// Join request form.
+// Join request form (adults 18+ only). Sending is handled by src/scripts/forms.js.
+import FormField from './FormField.astro';
+import ConsentCheckbox from '../ui/ConsentCheckbox.astro';
+import Button from '../ui/Button.astro';
+import { getSite, getJoinableSports } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { joinRequest, appsScriptUrl, contact } = getSite();
+const sportOptions = getJoinableSports().map((s) => ({ value: s.slug, label: s.name }));
+const teamOptions = [
+  { value: 'red', label: 'Red' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'no-preference', label: 'No preference' },
+];
+const levelOptions = ['Beginner', 'Intermediate', 'Advanced'].map((l) => ({ value: l.toLowerCase(), label: l }));
 ---
-<div data-component="JoinForm"></div>
+<form class="form" id="join-form" method="post" action="#" data-apps-script-url={appsScriptUrl} data-min-age={joinRequest.minAge} data-action="joinRequest">
+  <FormField label="Full name" name="name" required autocomplete="name" />
+  <FormField label="Age" name="age" type="number" required min="1" max="120" inputmode="numeric" />
+  <FormField label="Email" name="email" type="email" required autocomplete="email" />
+  <FormField label="Phone" name="phone" type="tel" required autocomplete="tel" />
+  <FormField label="Sport" name="sport" type="select" required options={sportOptions} />
+  <FormField label="Team preference" name="team" type="select" required options={teamOptions} />
+  <FormField label="Years played" name="yearsPlayed" type="number" required min="0" max="80" inputmode="numeric" />
+  <FormField label="Level" name="level" type="select" required options={levelOptions} />
+
+  <ConsentCheckbox name="adult" id="join-adult">I am {joinRequest.minAge} years or older</ConsentCheckbox>
+  <ConsentCheckbox name="consent" id="join-consent">I agree that the club may use my details to review this join request, as described in the <a href={url('/privacy')}>privacy page</a>.</ConsentCheckbox>
+
+  <!-- Honeypot: hidden from people, bots fill it in. -->
+  <div class="hp" aria-hidden="true">
+    <label for="join-website">Leave this field empty</label>
+    <input id="join-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form__actions">
+    <Button type="submit">{joinRequest.label}</Button>
+  </div>
+
+  <div class="form__message form__message--error" role="alert" data-message="underage" hidden>This form is for players aged 18 and over. For junior players, please contact the club.</div>
+  <div class="form__message form__message--success" role="status" data-message="success" hidden>Thank you! Your join request has been received. A coach will review it and get in touch by email.</div>
+  <div class="form__message form__message--error" role="alert" data-message="error" hidden>Sorry, something went wrong and your request was not sent. Please try again later or contact the club at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</div>
+  <div class="form__message form__message--error" role="alert" data-message="notconnected" hidden>This form is not connected yet.</div>
+  <p class="sr-only" role="status" aria-live="polite" data-form-status></p>
+  <noscript><p class="form__message form__message--error">Please turn on JavaScript to send a join request, or contact the club at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></noscript>
+</form>

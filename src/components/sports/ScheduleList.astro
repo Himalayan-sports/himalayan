@@ -1,4 +1,15 @@
 ---
-// Training schedule for a sport.
+// "Training schedule" block. The public page never holds schedule data: it only explains that
+// times and locations are shared with players after login.
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const { sport } = Astro.props;
 ---
-<div data-component="ScheduleList"></div>
+<section class="section section--tint" aria-labelledby="schedule-title">
+  <div class="container container--narrow">
+    <SectionHeading id="schedule-title" title="Training schedule" />
+    <p>Training times and locations for {sport.name} are shared with players after login.</p>
+    <Button href="/login" variant="outline">Login</Button>
+  </div>
+</section>

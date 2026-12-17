@@ -1,4 +1,30 @@
 ---
-// Achievements grid on the gallery page.
+// Achievements and trophies on the gallery page. Hidden when there are none.
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getAchievements, getSport } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const items = [...getAchievements()].sort((a, b) => String(b.year).localeCompare(String(a.year)));
 ---
-<div data-component="AchievementsGrid"></div>
+{items.length > 0 && (
+  <section class="section" aria-labelledby="trophies-title">
+    <div class="container">
+      <SectionHeading id="trophies-title" title="Achievements and trophies" />
+      <ul class="grid grid--3">
+        {items.map((a) => (
+          <li>
+            <Card>
+              {a.image && <img class="card__img" src={url(a.image)} alt={a.title} width="400" height="225" loading="lazy" />}
+              <h3>{a.title}</h3>
+              <p class="meta">{[getSport(a.sport)?.name, a.team, a.year].filter(Boolean).join(' · ')}</p>
+              {a.result && <Badge variant="red">{a.result}</Badge>}
+              {a.description && <p>{a.description}</p>}
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

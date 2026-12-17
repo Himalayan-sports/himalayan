@@ -17,7 +17,7 @@ A static website built with [Astro](https://astro.build) (plain HTML, CSS and va
 
 ## Running the project
 
-Requires Node (see `.nvmrc`).
+Requires Node (see `.nvmrc`). To run the site on your computer:
 
 ```bash
 npm install
@@ -26,6 +26,8 @@ npm install
 ```bash
 npm run dev
 ```
+
+Then open the address it prints (the site is served under `/himalayan`).
 
 ```bash
 npm run build
@@ -40,6 +42,8 @@ npm run build
 ```
 
 `sport` is a sport slug from `sports.json`. `team` is the team name (for example "Red"). If no upcoming events exist, the site shows past achievements instead.
+
+`src/data/events.json` is an array of public, announced events (never private matches). Each item: `{ "id", "title", "sport" (slug), "date" (YYYY-MM-DD), "endDate" (optional), "time", "location", "description", "image" }`. "Upcoming" is worked out when the site is built.
 
 `src/data/gallery.json` items have `id`, `title`, `type` ("image" | "video"), `src`, `sport`, `year`, `event`, `category` ("sport" | "event" | "achievement").
 
@@ -69,5 +73,5 @@ npm run build
 
 1. **Phase 1** – skeleton. Done.
 2. **Phase 2** – real content and data. Done.
-3. **Phase 3** – design and code.
+3. **Phase 3** – design and code. Done.
 4. **Phase 4** – Google Apps Script backend.

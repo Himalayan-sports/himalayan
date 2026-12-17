@@ -1,4 +1,11 @@
 ---
-// Reusable button.
+// Reusable button. Renders a link when href is given, otherwise a <button>.
+import { url } from '../../lib/url.js';
+const { href, variant = 'primary', type = 'button', class: extra = '', ...rest } = Astro.props;
+const cls = `btn btn--${variant} ${extra}`.trim();
 ---
-<div data-component="Button"></div>
+{href ? (
+  <a class={cls} href={url(href)} {...rest}><slot /></a>
+) : (
+  <button class={cls} type={type} {...rest}><slot /></button>
+)}

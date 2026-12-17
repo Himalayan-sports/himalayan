@@ -1,4 +1,28 @@
 ---
-// About text for a sport.
+// Description, age range and teams of a sport. Empty parts are left out.
+import SectionHeading from '../ui/SectionHeading.astro';
+import { ageText } from '../../lib/data.js';
+
+const { sport } = Astro.props;
+const teams = (sport.teams || []).filter((t) => t.name);
+const hasContent = sport.description || ageText(sport) || teams.length;
 ---
-<div data-component="SportAbout"></div>
+{hasContent && (
+  <section class="section" aria-labelledby="about-sport-title">
+    <div class="container container--narrow">
+      <SectionHeading id="about-sport-title" title={`About ${sport.name}`} />
+      {sport.description && <p class="prose">{sport.description}</p>}
+      {ageText(sport) && <p><strong>Age:</strong> {ageText(sport)}</p>}
+      {teams.length > 0 && (
+        <>
+          <h3>Teams</h3>
+          <ul class="teams">
+            {teams.map((t) => (
+              <li><strong>{t.name}</strong>{t.note && <span>{t.note}</span>}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+)}

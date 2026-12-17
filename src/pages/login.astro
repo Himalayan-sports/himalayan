@@ -1,6 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LoginForm from '../components/forms/LoginForm.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 ---
-<BaseLayout title="Login">
-  <h1>Login</h1>
+<BaseLayout title="Login" description="Sign in for players, coaches and admins." noindex>
+  <section class="section" aria-labelledby="login-title">
+    <div class="container container--narrow">
+      <SectionHeading id="login-title" level={1} title="Login" text="This area is for players, coaches and admins. Sign-in uses your Google account. The club does not store passwords." />
+      <LoginForm />
+    </div>
+  </section>
+  <script>
+    import '../scripts/auth.js';
+  </script>
 </BaseLayout>

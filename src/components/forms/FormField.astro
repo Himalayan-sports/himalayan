@@ -1,4 +1,19 @@
 ---
-// Reusable labelled form field.
+// Reusable labelled form field: text-like inputs, number, select or textarea.
+const { label, name, id = name, type = 'text', required = false, autocomplete, hint = '', options = [], placeholder, min, max, inputmode } = Astro.props;
+const hintId = hint ? `${id}-hint` : undefined;
 ---
-<div data-component="FormField"></div>
+<div class="field">
+  <label for={id}>{label}{required && <span class="field__req" aria-hidden="true"> *</span>}</label>
+  {type === 'select' ? (
+    <select id={id} name={name} required={required} aria-describedby={hintId}>
+      <option value="">Please choose</option>
+      {options.map((o) => <option value={o.value}>{o.label}</option>)}
+    </select>
+  ) : type === 'textarea' ? (
+    <textarea id={id} name={name} required={required} rows="4" aria-describedby={hintId}></textarea>
+  ) : (
+    <input id={id} name={name} type={type} required={required} autocomplete={autocomplete} placeholder={placeholder} min={min} max={max} inputmode={inputmode} aria-describedby={hintId} />
+  )}
+  {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+</div>

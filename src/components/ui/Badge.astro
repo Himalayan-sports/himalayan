@@ -1,4 +1,5 @@
 ---
 // Small label badge.
+const { variant = 'blue' } = Astro.props;
 ---
-<div data-component="Badge"></div>
+<span class={`badge badge--${variant}`}><slot /></span>

@@ -1,4 +1,37 @@
 ---
-// Grid of gallery images.
+// Grid of gallery items (images and videos). YouTube videos load only after a click.
+import Icon from '../ui/Icon.astro';
+import { getGallery, youtubeId } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const items = getGallery();
 ---
-<div data-component="GalleryGrid"></div>
+{items.length > 0 ? (
+  <ul class="grid grid--3 grid--tight gallery-grid" data-gallery-grid>
+    {items.map((g) => {
+      const yt = g.type === 'video' ? youtubeId(g.src) : '';
+      return (
+        <li data-gallery-item data-sport={g.sport} data-year={g.year} data-event={g.event} data-category={g.category} data-type={g.type}>
+          <figure>
+            {g.type === 'image' && (
+              <a class="thumb" href={url(g.src)} data-lightbox data-title={g.title}>
+                <img src={url(g.src)} alt={g.title} width="400" height="400" loading="lazy" />
+              </a>
+            )}
+            {g.type === 'video' && yt && (
+              <button type="button" class="thumb thumb--video" data-youtube-id={yt} data-title={g.title}>
+                <Icon name="play" size={40} />
+                <span class="sr-only">Play video: </span><span class="thumb__title">{g.title}</span>
+              </button>
+            )}
+            {g.type === 'video' && !yt && <video controls preload="none" src={url(g.src)} aria-label={g.title}></video>}
+            <figcaption>{g.title}</figcaption>
+          </figure>
+        </li>
+      );
+    })}
+  </ul>
+) : (
+  <p>Pictures will be added soon.</p>
+)}
+<p class="gallery-empty" data-gallery-empty hidden>Nothing matches these filters.</p>

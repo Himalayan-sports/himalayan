@@ -1,4 +1,18 @@
 ---
-// Card showing one event.
+// Card showing one public event. Event shape is in the README.
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import { getSport } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { event } = Astro.props;
+const when = [event.date, event.time].filter(Boolean).join(' · ');
 ---
-<div data-component="EventCard"></div>
+<Card>
+  {event.image && <img class="card__img" src={url(event.image)} alt={event.title} width="400" height="225" loading="lazy" />}
+  <h3>{event.title}</h3>
+  {when && <p class="meta"><time datetime={event.date}>{when}</time></p>}
+  {event.location && <p class="meta">{event.location}</p>}
+  {event.sport && getSport(event.sport) && <Badge>{getSport(event.sport).name}</Badge>}
+  {event.description && <p>{event.description}</p>}
+</Card>

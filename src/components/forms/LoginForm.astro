@@ -1,4 +1,18 @@
 ---
-// Member login form.
+// Sign-in shell. Sign-in uses a Google account (Google Identity Services); no passwords.
+// The Google button is added by src/scripts/forms.js. Without both settings, sign-in is off.
+import { getSite } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { googleClientId, appsScriptUrl } = getSite();
+const available = Boolean(googleClientId && appsScriptUrl);
 ---
-<div data-component="LoginForm"></div>
+{available ? (
+  <div class="login" data-login data-client-id={googleClientId} data-apps-script-url={appsScriptUrl} data-members-url={url('/members')}>
+    <div id="google-signin" data-google-signin></div>
+    <p class="form__message form__message--error" role="alert" data-message="error" hidden>Sign-in did not work. Please try again, or contact the club.</p>
+    <noscript><p class="form__message form__message--error">Please turn on JavaScript to sign in.</p></noscript>
+  </div>
+) : (
+  <p class="notice" role="status">Sign-in is not available yet.</p>
+)}

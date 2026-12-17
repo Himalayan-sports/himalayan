@@ -1,6 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 ---
-<BaseLayout title="Page not found">
-  <h1>Page not found</h1>
+<BaseLayout title="Page not found" noindex>
+  <section class="section">
+    <div class="container container--narrow">
+      <SectionHeading level={1} title="Page not found" text="Sorry, we could not find that page." />
+      <Button href="/">Back to Home</Button>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 ---
-<BaseLayout title="Members">
-  <h1>Members</h1>
+<BaseLayout title="Members" noindex>
+  <section class="section">
+    <div class="container container--narrow">
+      <SectionHeading level={1} title="Members area coming soon" />
+    </div>
+  </section>
 </BaseLayout>

@@ -1,4 +1,21 @@
 ---
-// Photos for a sport.
+// Pictures for one sport, from gallery.json. Hidden when there are none.
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getGalleryForSport } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const { sport } = Astro.props;
+const items = getGalleryForSport(sport.slug).filter((g) => g.type === 'image');
 ---
-<div data-component="SportGallery"></div>
+{items.length > 0 && (
+  <section class="section" aria-labelledby="sport-gallery-title">
+    <div class="container">
+      <SectionHeading id="sport-gallery-title" title={`${sport.name} gallery`} />
+      <ul class="grid grid--3 grid--tight">
+        {items.map((g) => (
+          <li><a class="thumb" href={url('/gallery')}><img src={url(g.src)} alt={g.title} width="400" height="400" loading="lazy" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

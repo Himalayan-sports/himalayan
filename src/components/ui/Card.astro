@@ -1,4 +1,9 @@
 ---
-// Reusable card container.
+// Reusable card container. Pass href to make the whole card a link.
+import { url } from '../../lib/url.js';
+const { href, class: extra = '', as: Tag = 'article' } = Astro.props;
 ---
-<div data-component="Card"></div>
+<Tag class={`card ${href ? 'card--link' : ''} ${extra}`.trim()}>
+  {href && <a class="card__stretch" href={url(href)}><span class="sr-only"><slot name="label" /></span></a>}
+  <slot />
+</Tag>

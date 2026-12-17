@@ -1,4 +1,9 @@
 ---
 // Heading used at the top of page sections.
+const { title, text = '', level = 2, id } = Astro.props;
+const Tag = `h${level}`;
 ---
-<div data-component="SectionHeading"></div>
+<header class="section-heading">
+  <Tag id={id}>{title}</Tag>
+  {text && <p>{text}</p>}
+</header>

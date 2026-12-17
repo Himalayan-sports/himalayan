@@ -1,20 +1,53 @@
 ---
-// Base HTML shell shared by every page: head, global styles, navbar, footer.
-const { title = '' } = Astro.props;
+// Base HTML shell shared by every page: head metadata, skip link, navbar, main, footer, mobile bar.
 import '../styles/theme.css';
 import '../styles/base.css';
 import '../styles/layout.css';
 import '../styles/components.css';
 import '../styles/utilities.css';
+import Navbar from '../components/layout/Navbar.astro';
+import MobileBottomNav from '../components/layout/MobileBottomNav.astro';
+import Footer from '../components/layout/Footer.astro';
+import { getSite } from '../lib/data.js';
+import { url } from '../lib/url.js';
+
+const site = getSite();
+const { title = '', description = site.about[0] || site.tagline, noindex = false } = Astro.props;
+const fullTitle = title && title !== site.clubName ? `${title} | ${site.clubName}` : site.clubName;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url(site.logo), Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={site.theme.secondary} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.clubName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Navbar />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBottomNav />
+    <script>
+      import '../scripts/nav.js';
+      import '../scripts/reveal.js';
+    </script>
   </body>
 </html>

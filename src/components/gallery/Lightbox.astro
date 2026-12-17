@@ -1,4 +1,13 @@
 ---
-// Full-size image viewer.
+// Full-size viewer (HTML structure only; opened and driven by src/scripts/gallery.js).
+import Icon from '../ui/Icon.astro';
 ---
-<div data-component="Lightbox"></div>
+<dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer">
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close"><Icon name="close" /></button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous picture"><Icon name="prev" /></button>
+  <figure class="lightbox__figure">
+    <img data-lightbox-img alt="" />
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next picture"><Icon name="next" /></button>
+</dialog>

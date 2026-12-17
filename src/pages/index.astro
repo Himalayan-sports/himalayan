@@ -1,6 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Introduction from '../components/home/Introduction.astro';
+import SportsHighlights from '../components/home/SportsHighlights.astro';
+import Achievements from '../components/home/Achievements.astro';
+import UpcomingEvents from '../components/home/UpcomingEvents.astro';
+import GallerySection from '../components/home/GallerySection.astro';
+import CommunityCTA from '../components/home/CommunityCTA.astro';
+import { getSite, getUpcomingEvents } from '../lib/data.js';
+
+const site = getSite();
+const hasEvents = getUpcomingEvents().length > 0;
 ---
-<BaseLayout title="Home">
-  <h1>Home</h1>
+<BaseLayout title={site.clubName} description={site.tagline}>
+  <Hero />
+  <Introduction />
+  <SportsHighlights />
+  {hasEvents ? <UpcomingEvents /> : <Achievements />}
+  <GallerySection />
+  <CommunityCTA />
 </BaseLayout>

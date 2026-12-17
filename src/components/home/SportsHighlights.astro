@@ -1,4 +1,30 @@
 ---
-// Highlights of the club's sports.
+// One card per sport, from sports.json.
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { getSports, ageText } from '../../lib/data.js';
+import { url } from '../../lib/url.js';
+
+const sports = getSports();
 ---
-<div data-component="SportsHighlights"></div>
+{sports.length > 0 && (
+  <section class="section section--tint" aria-labelledby="sports-title" data-reveal>
+    <div class="container">
+      <SectionHeading id="sports-title" title="Our sports" />
+      <ul class="grid grid--4">
+        {sports.map((s) => (
+          <li>
+            <Card href={`/sports/${s.slug}`}>
+              <span slot="label">{s.name}</span>
+              {s.icon && <img class="card__icon" src={url(s.icon)} alt="" width="48" height="48" loading="lazy" />}
+              <h3>{s.name}</h3>
+              {s.shortDescription && <p>{s.shortDescription}</p>}
+              {ageText(s) && <Badge>{ageText(s)}</Badge>}
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
