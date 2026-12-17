@@ -1,6 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GalleryFilters from '../components/gallery/GalleryFilters.astro';
+import GalleryGrid from '../components/gallery/GalleryGrid.astro';
+import AchievementsGrid from '../components/gallery/AchievementsGrid.astro';
+import Lightbox from '../components/gallery/Lightbox.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
 ---
-<BaseLayout title="Gallery">
-  <h1>Gallery</h1>
+<BaseLayout title="Gallery" description="Pictures and videos from the club.">
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <SectionHeading id="gallery-title" level={1} title="Gallery" />
+      <GalleryFilters />
+      <GalleryGrid />
+    </div>
+  </section>
+  <AchievementsGrid />
+  <Lightbox />
+  <script>
+    import '../scripts/gallery.js';
+  </script>
 </BaseLayout>

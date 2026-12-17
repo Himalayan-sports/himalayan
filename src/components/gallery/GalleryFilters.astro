@@ -1,4 +1,34 @@
 ---
-// Filter buttons for the gallery.
+// Filter buttons, generated from the gallery data: sport, year / event, category.
+// Only shown when JavaScript is on (the filtering itself is added by src/scripts/gallery.js).
+import { getGallery, getSport } from '../../lib/data.js';
+
+const items = getGallery();
+const unique = (list) => [...new Set(list.filter(Boolean))];
+const categoryLabels = { sport: 'Sports', event: 'Events', achievement: 'Achievements and trophies' };
+
+const groups = [
+  { key: 'sport', label: 'Sport', options: unique(items.map((g) => g.sport)).map((v) => ({ value: v, label: getSport(v)?.name || v })) },
+  {
+    key: 'period',
+    label: 'Year or event',
+    options: [
+      ...unique(items.map((g) => g.year)).sort().reverse().map((v) => ({ value: `year:${v}`, label: v })),
+      ...unique(items.map((g) => g.event)).map((v) => ({ value: `event:${v}`, label: v })),
+    ],
+  },
+  { key: 'category', label: 'Category', options: unique(items.map((g) => g.category)).map((v) => ({ value: v, label: categoryLabels[v] || v })) },
+].filter((g) => g.options.length > 0);
 ---
-<div data-component="GalleryFilters"></div>
+{groups.length > 0 && (
+  <form class="filters js-only" data-gallery-filters aria-label="Filter the gallery">
+    {groups.map((g) => (
+      <fieldset data-filter-group={g.key}>
+        <legend>{g.label}</legend>
+        <button type="button" class="chip" data-filter-value="" aria-pressed="true">All</button>
+        {g.options.map((o) => <button type="button" class="chip" data-filter-value={o.value} aria-pressed="false">{o.label}</button>)}
+      </fieldset>
+    ))}
+    <p class="filters__status" role="status" aria-live="polite" data-filter-status></p>
+  </form>
+)}
