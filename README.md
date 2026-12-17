@@ -17,7 +17,7 @@ A static website built with [Astro](https://astro.build) (plain HTML, CSS and va
 
 ## Running the project
 
-Requires Node (see `.nvmrc`).
+Requires Node (see `.nvmrc`). To run the site on your computer:
 
 ```bash
 npm install
@@ -26,6 +26,8 @@ npm install
 ```bash
 npm run dev
 ```
+
+Then open the address it prints (the site is served under `/himalayan`).
 
 ```bash
 npm run build
@@ -71,5 +73,5 @@ npm run build
 
 1. **Phase 1** – skeleton. Done.
 2. **Phase 2** – real content and data. Done.
-3. **Phase 3** – design and code.
+3. **Phase 3** – design and code. Done.
 4. **Phase 4** – Google Apps Script backend.
