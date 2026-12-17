@@ -41,6 +41,8 @@ npm run build
 
 `sport` is a sport slug from `sports.json`. `team` is the team name (for example "Red"). If no upcoming events exist, the site shows past achievements instead.
 
+`src/data/events.json` is an array of public, announced events (never private matches). Each item: `{ "id", "title", "sport" (slug), "date" (YYYY-MM-DD), "endDate" (optional), "time", "location", "description", "image" }`. "Upcoming" is worked out when the site is built.
+
 `src/data/gallery.json` items have `id`, `title`, `type` ("image" | "video"), `src`, `sport`, `year`, `event`, `category` ("sport" | "event" | "achievement").
 
 ## How content is organised
