@@ -41,5 +41,7 @@ const levelOptions = ['Beginner', 'Intermediate', 'Advanced'].map((l) => ({ valu
   <div class="form__message form__message--error" role="alert" data-message="underage" hidden>This form is for players aged 18 and over. For junior players, please contact the club.</div>
   <div class="form__message form__message--success" role="status" data-message="success" hidden>Thank you! Your join request has been received. A coach will review it and get in touch by email.</div>
   <div class="form__message form__message--error" role="alert" data-message="error" hidden>Sorry, something went wrong and your request was not sent. Please try again later or contact the club at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</div>
+  <div class="form__message form__message--error" role="alert" data-message="notconnected" hidden>This form is not connected yet.</div>
+  <p class="sr-only" role="status" aria-live="polite" data-form-status></p>
   <noscript><p class="form__message form__message--error">Please turn on JavaScript to send a join request, or contact the club at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></noscript>
 </form>
