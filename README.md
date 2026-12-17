@@ -43,9 +43,31 @@ npm run build
 
 `src/data/gallery.json` items have `id`, `title`, `type` ("image" | "video"), `src`, `sport`, `year`, `event`, `category` ("sport" | "event" | "achievement").
 
+## How content is organised
+
+- **Public data** (sports, coaches, events, achievements, gallery, site settings) lives in `src/data/*.json`.
+- **Private data** lives in a private Google Sheet, read only through Google Apps Script by signed-in users with the right role.
+
+**Private data rule:** training days, times, locations, internal matches, friendly matches and unannounced tournaments are PRIVATE. They must never be in any committed file or in a public or published Sheet. See [docs/roles-and-access.md](docs/roles-and-access.md).
+
+## How to edit content
+
+1. Edit the matching file in `src/data/` (for example `sports.json` for a sport description).
+2. Keep the shapes described in this README. Leave a value empty if it is not known, and add it to [docs/open-items.md](docs/open-items.md).
+3. Put images in `public/images/` and refer to them as `/images/...`.
+4. Run `npm run build` to check, then commit.
+
+## Docs
+
+- [Roles and access](docs/roles-and-access.md)
+- [Google Sheets plan](docs/google-sheets-plan.md)
+- [Join request form](docs/join-request-form.md)
+- [Privacy notes (draft)](docs/privacy-notes.md)
+- [Open items](docs/open-items.md)
+
 ## Phases
 
-1. **Phase 1** – skeleton (this).
-2. **Phase 2** – real content and data.
+1. **Phase 1** – skeleton. Done.
+2. **Phase 2** – real content and data. Done.
 3. **Phase 3** – design and code.
 4. **Phase 4** – Google Apps Script backend.
