@@ -1,5 +1,6 @@
 ---
 // Small overlay card in the hero: three gallery pictures linking to the gallery page.
+import GalleryTile from '../gallery/GalleryTile.astro';
 import { getGallery } from '../../lib/data.js';
 import { url } from '../../lib/url.js';
 
@@ -9,7 +10,7 @@ const items = getGallery().filter((g) => g.type === 'image').slice(0, 3);
   <a class="gallery-preview" href={url('/gallery')} aria-label="Open the gallery">
     <ul>
       {items.map((g) => (
-        <li><img src={url(g.src)} alt={g.title} width="160" height="160" loading="lazy" /></li>
+        <li><GalleryTile item={g} as="span" caption={false} size={160} /></li>
       ))}
     </ul>
     <span class="gallery-preview__label">Gallery</span>

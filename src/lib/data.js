@@ -57,4 +57,7 @@ export function youtubeId(src = '') {
   return m ? m[1] : '';
 }
 
+// Gallery items whose src is empty or an .svg drawing are placeholders (real photos are jpg/png/webp).
+export const isPlaceholder = (item) => !item.src || /\.svg(\?|$)/i.test(item.src);
+
 export const telHref = (phone = '') => `tel:${phone.replace(/[^+\d]/g, '')}`;

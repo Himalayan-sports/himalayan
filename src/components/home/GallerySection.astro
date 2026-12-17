@@ -1,6 +1,7 @@
 ---
 // Gallery teaser on the home page: the first images, linking to the full gallery.
 import Button from '../ui/Button.astro';
+import GalleryTile from '../gallery/GalleryTile.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { getGallery } from '../../lib/data.js';
 import { url } from '../../lib/url.js';
@@ -14,9 +15,7 @@ const items = getGallery().filter((g) => g.type === 'image').slice(0, 6);
       <ul class="grid grid--3 grid--tight">
         {items.map((g) => (
           <li>
-            <a class="thumb" href={url('/gallery')}>
-              <img src={url(g.src)} alt={g.title} width="400" height="400" loading="lazy" />
-            </a>
+            <GalleryTile item={g} href={url('/gallery')} />
           </li>
         ))}
       </ul>
