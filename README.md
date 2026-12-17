@@ -73,10 +73,19 @@ Items whose `src` is empty or an `.svg` file are shown as calm placeholder tiles
 
 The logo path is one value: `logo` in `src/data/site.json`. It is used in the navbar, footer and as the favicon. To use the real logo, put it at `public/images/logo.png` (or `logo.svg`) and set `"logo": "/images/logo.png"`.
 
+## Backend
+
+The private backend is a Google Apps Script web app in `apps-script/` (join requests, Google sign-in, request review, private training and match data). It uses one private Google Sheet.
+
+- [Setup guide for beginners](docs/apps-script-setup.md)
+- [API reference with examples](docs/apps-script-api.md)
+
 ## Docs
 
 - [Roles and access](docs/roles-and-access.md)
 - [Google Sheets plan](docs/google-sheets-plan.md)
+- [Apps Script setup guide](docs/apps-script-setup.md)
+- [Apps Script API](docs/apps-script-api.md)
 - [Join request form](docs/join-request-form.md)
 - [Privacy notes (draft)](docs/privacy-notes.md)
 - [Open items](docs/open-items.md)
