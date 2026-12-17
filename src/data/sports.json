@@ -1,11 +1,26 @@
 [
   {
+    "id": "kids-football",
+    "name": "Kids Football",
+    "slug": "kids-football",
+    "shortDescription": "Football for young players aged 6 to 16.",
+    "description": "",
+    "minAge": 6,
+    "maxAge": 16,
+    "teams": [],
+    "coachIds": [],
+    "image": "/images/sports/kids-football-hero.svg",
+    "icon": "/images/sports/kids-football-icon.svg",
+    "featured": false,
+    "priority": 1
+  },
+  {
     "id": "football",
     "name": "Football",
     "slug": "football",
     "shortDescription": "Two adult men's teams, red and blue, with several tournament wins.",
-    "description": "Football at HSC is for players aged 16 and up. We have two adult men's teams, red and blue, who train together. Over the years the teams have won several tournaments. Our coach is Sudarshan Bhandari.",
-    "minAge": 16,
+    "description": "At HSC we have two adult men's teams, red and blue, who train together. Over the years the teams have won several tournaments. Our coach is Sudarshan Bhandari.",
+    "minAge": null,
     "maxAge": null,
     "teams": [
       {
@@ -23,21 +38,6 @@
     "image": "/images/sports/football-hero.svg",
     "icon": "/images/sports/football-icon.svg",
     "featured": true,
-    "priority": 1
-  },
-  {
-    "id": "kids-football",
-    "name": "Kids Football",
-    "slug": "kids-football",
-    "shortDescription": "Football for young players aged 6 to 16.",
-    "description": "",
-    "minAge": 6,
-    "maxAge": 16,
-    "teams": [],
-    "coachIds": [],
-    "image": "/images/sports/kids-football-hero.svg",
-    "icon": "/images/sports/kids-football-icon.svg",
-    "featured": false,
     "priority": 2
   },
   {
