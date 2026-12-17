@@ -1,5 +1,5 @@
 /* Layout: page structure, containers, navbar, footer positioning. */
-.container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--space-4); }
+.container { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--space-4); }
 .container--narrow { max-width: 46rem; }
 .section { padding-block: var(--space-12); }
 .section--tint { background: var(--color-tint-blue); }
@@ -21,7 +21,7 @@
 .brand img { border-radius: var(--radius-full); }
 .navbar__nav { display: none; align-items: center; gap: var(--space-6); }
 .navbar__nav ul { display: flex; flex-wrap: wrap; gap: var(--space-5); }
-.navbar__nav li a { display: inline-block; padding-block: var(--space-1); color: var(--color-text); text-decoration: none; font-weight: var(--font-weight-medium); border-bottom: 2px solid transparent; }
+.navbar__nav li a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: var(--space-1); transition: color var(--transition-fast), border-color var(--transition-fast); color: var(--color-text); text-decoration: none; font-weight: var(--font-weight-medium); border-bottom: 2px solid transparent; }
 .navbar__nav li a:hover { color: var(--color-blue); }
 .navbar__nav li a[aria-current='page'] { color: var(--color-blue-dark); border-bottom-color: var(--color-red); }
 @media (min-width: 768px) { .navbar__nav { display: flex; } }
@@ -57,3 +57,12 @@
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-8); padding-block: var(--space-4); border-top: 1px solid rgba(255,255,255,0.25); font-size: var(--text-sm); }
 .footer__bottom p { margin: 0; }
 @media (max-width: 767.98px) { .footer { margin-bottom: 0; } }
+
+/* Wider screens: more breathing room (breakpoints 768 / 1024 / 1280). */
+@media (min-width: 1024px) { .container { padding-inline: var(--space-8); } .navbar__inner { padding-block: var(--space-4); } }
+@media (min-width: 1280px) { .section { padding-block: var(--space-20); } }
+/* Smallest phones (360px and below). */
+@media (max-width: 360px) {
+  .container { padding-inline: var(--space-3); }
+  .bottom-nav a, .bottom-nav summary { font-size: 0.6875rem; }
+}
