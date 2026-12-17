@@ -61,6 +61,18 @@ npm run build
 3. Put images in `public/images/` and refer to them as `/images/...`.
 4. Run `npm run build` to check, then commit.
 
+## How to add gallery photos
+
+1. Put the photo file in `public/images/gallery/` (keep each photo under about 400 KB).
+2. Add an entry to `src/data/gallery.json` with `title`, `type`, `src` (for example `/images/gallery/my-photo.jpg`), `sport`, `year`, `event` and `category`.
+3. Run `npm run build` to check.
+
+Items whose `src` is empty or an `.svg` file are shown as calm placeholder tiles; photos are shown cropped to fill the tile.
+
+## Logo
+
+The logo path is one value: `logo` in `src/data/site.json`. It is used in the navbar, footer and as the favicon. To use the real logo, put it at `public/images/logo.png` (or `logo.svg`) and set `"logo": "/images/logo.png"`.
+
 ## Docs
 
 - [Roles and access](docs/roles-and-access.md)
