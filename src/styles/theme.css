@@ -1,8 +1,98 @@
-/* Theme: design tokens. To be filled in later. */
+/* Theme: design tokens only (no rules for elements).
+   The site is WHITE-BASED. Red = buttons and highlights. Blue = headings,
+   links and the footer. No full-width solid red or solid blue sections;
+   a light grey or very light blue tint is fine for rhythm.
+   Brand values come from _legacy (clubTheme.js, variables.css, tailwind.config.js). */
 :root {
-  /* colors */
-  /* fonts */
-  /* spacing */
-  /* radii */
-  /* shadows */
+  /* COLOUR - brand. Same identity as the old site (red #DC2626, blue #2563EB, amber #F59E0B).
+     Keep primary/secondary in sync with src/data/site.json "theme". */
+  --color-red: #dc2626;          /* primary: buttons, highlights */
+  --color-red-dark: #b91c1c;     /* hover/pressed state for red buttons */
+  --color-blue: #2563eb;         /* secondary: links, footer */
+  --color-blue-dark: #1e3a8a;    /* headings (dark blue reads well on white) */
+  --color-accent: #f59e0b;       /* small accent only (legacy accent) */
+
+  /* COLOUR - base and neutrals. White page, dark grey text for contrast. */
+  --color-white: #ffffff;
+  --color-bg: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-700: #374151;
+
+  /* COLOUR - light tints. Soft backgrounds to separate sections without solid colour blocks. */
+  --color-tint-grey: #f3f4f6;
+  --color-tint-blue: #eff6ff;
+  --color-tint-red: #fef2f2;
+
+  /* COLOUR - status. For form messages (success / error). */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+
+  /* SEMANTIC ALIASES - what the colours are used for, so components never pick raw hues. */
+  --color-primary: var(--color-red);
+  --color-secondary: var(--color-blue);
+  --color-heading: var(--color-blue-dark);
+  --color-link: var(--color-blue);
+  --color-footer-bg: var(--color-blue-dark);
+  --color-footer-text: var(--color-white);
+
+  /* FONTS - same stack as the old site, so no webfont download is needed. */
+  --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.6;
+
+  /* TYPE SCALE - one set of sizes so text stays consistent (rem, base 16px). */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  /* SPACING - 4px base scale; all gaps and padding use these. */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+
+  /* RADII - rounded corners; xl (1rem) is the legacy card radius. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* SHADOWS - card and card-hover values taken from the old tailwind config. */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* BREAKPOINTS - reference values for media queries (CSS variables cannot be used
+     inside @media, so write the number there): small phone 360, tablet 768, laptop 1024, desktop 1280. */
+  --bp-sm: 360px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  /* TRANSITIONS - three speeds for hover, focus and reveal effects. */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
 }

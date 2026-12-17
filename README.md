@@ -31,6 +31,18 @@ npm run dev
 npm run build
 ```
 
+## Data shapes
+
+`src/data/achievements.json` is an array. It is empty until real results are supplied (do not invent results). Each item:
+
+```json
+{ "id": "", "title": "", "sport": "", "team": "", "year": "", "result": "", "description": "", "image": "" }
+```
+
+`sport` is a sport slug from `sports.json`. `team` is the team name (for example "Red"). If no upcoming events exist, the site shows past achievements instead.
+
+`src/data/gallery.json` items have `id`, `title`, `type` ("image" | "video"), `src`, `sport`, `year`, `event`, `category` ("sport" | "event" | "achievement").
+
 ## Phases
 
 1. **Phase 1** – skeleton (this).
